@@ -95,3 +95,8 @@ D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\obj\Debug\net10.0
 D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\obj\Debug\net10.0\SvetanAgent.Tests.Unit.genruntimeconfig.cache
 D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\obj\Debug\net10.0\ref\SvetanAgent.Tests.Unit.dll
 D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\obj\Debug\net10.0\SvetanAgent.Tests.Unit.sourcelink.json
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\bin\Debug\net10.0\.msCoverageSourceRootsMapping_SvetanAgent.Tests.Unit
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\bin\Debug\net10.0\CoverletSourceRootsMapping_SvetanAgent.Tests.Unit
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\bin\Debug\net10.0\Serilog.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\bin\Debug\net10.0\SvetanAgent.Shared.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Unit\bin\Debug\net10.0\SvetanAgent.Shared.pdb

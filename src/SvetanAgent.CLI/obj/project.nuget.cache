@@ -1,10 +1,15 @@
 {
   "version": 2,
-  "dgSpecHash": "1OsWNfErLSg=",
+  "dgSpecHash": "xHi3V3HJwb0=",
   "success": true,
   "projectFilePath": "D:\\Dropbox\\IMG\\Treads\\SvetanAgent\\src\\SvetanAgent.CLI\\SvetanAgent.CLI.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\mansu\\.nuget\\packages\\spectre.console\\0.54.0\\spectre.console.0.54.0.nupkg.sha512"
+    "C:\\Users\\mansu\\.nuget\\packages\\metadataextractor\\2.9.2\\metadataextractor.2.9.2.nupkg.sha512",
+    "C:\\Users\\mansu\\.nuget\\packages\\serilog\\4.3.1\\serilog.4.3.1.nupkg.sha512",
+    "C:\\Users\\mansu\\.nuget\\packages\\serilog.sinks.console\\6.1.1\\serilog.sinks.console.6.1.1.nupkg.sha512",
+    "C:\\Users\\mansu\\.nuget\\packages\\sixlabors.imagesharp\\3.1.12\\sixlabors.imagesharp.3.1.12.nupkg.sha512",
+    "C:\\Users\\mansu\\.nuget\\packages\\spectre.console\\0.54.0\\spectre.console.0.54.0.nupkg.sha512",
+    "C:\\Users\\mansu\\.nuget\\packages\\xmpcore\\6.1.10.1\\xmpcore.6.1.10.1.nupkg.sha512"
   ],
   "logs": []
 }

@@ -18,4 +18,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\SvetanAgent.Shared\SvetanAgent.Shared.csproj" />
+  </ItemGroup>
+
 </Project>

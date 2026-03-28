@@ -3,50 +3,28 @@ namespace SvetanAgent.Shared.Models;
 public class Caption
 {
     public required string Text { get; set; }
-    public required Mood AssociatedMood { get; set; }
+    public required MoodClassification AssociatedMood { get; set; }
     public int WordCount { get; set; }
-    public bool IsValid { get; set; }
-    public List<string> ValidationIssues { get; set; } = [];
     public DateTime GeneratedAt { get; set; } = DateTime.UtcNow;
     
-    public Caption()
+    public (bool IsValid, string ErrorMessage) Validate()
     {
-    }
-    
-    public Caption(string text, Mood mood)
-    {
-        Text = text;
-        AssociatedMood = mood;
-        WordCount = text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length;
-    }
-    
-    public bool Validate()
-    {
-        ValidationIssues.Clear();
-        IsValid = true;
-        
         // Must be single line
         if (Text.Contains('\n'))
-        {
-            ValidationIssues.Add("Caption must be single line");
-            IsValid = false;
-        }
+            return (false, "Caption must be single line");
+        
+        var wordCount = Text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length;
         
         // Must be 4-8 words
-        if (WordCount < 4 || WordCount > 8)
-        {
-            ValidationIssues.Add($"Caption must be 4–8 words, got {WordCount}");
-            IsValid = false;
-        }
+        if (wordCount < 4 || wordCount > 8)
+            return (false, $"Caption must be 4–8 words, got {wordCount}");
         
         // Check for banned clichés
         var bannedWords = new[] { "breathtaking", "magical", "stunning", "inspiring", "majestic" };
         if (bannedWords.Any(w => Text.ToLower().Contains(w)))
-        {
-            ValidationIssues.Add("Caption contains banned clichés");
-            IsValid = false;
-        }
+            return (false, "Caption contains banned clichés");
         
-        return IsValid;
+        return (true, "");
     }
 }
+

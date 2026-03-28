@@ -26,10 +26,11 @@ public class Photo
     public string? LocationName { get; set; }
     
     // Processing state
-    public MoodClassification? MoodClassification { get; set; }
-    public string? Caption { get; set; }
-    public string? EnglishPoem { get; set; }
-    public string? RussianPoem { get; set; }
+    public MoodClassification? DetectedMood { get; set; }
+    public string? Description { get; set; }
+    public Caption? Caption { get; set; }
+    public List<Poem>? Poems { get; set; }
+    public int? ConsistencyScore { get; set; }
     
     // Metadata
     public DateTime ProcessedAt { get; set; } = DateTime.UtcNow;
@@ -38,3 +39,4 @@ public class Photo
     
     public string GetDimensions() => $"{Width}x{Height}";
 }
+

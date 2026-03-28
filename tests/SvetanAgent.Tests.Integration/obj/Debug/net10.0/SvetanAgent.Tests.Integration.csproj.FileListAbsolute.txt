@@ -95,3 +95,15 @@ D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\obj\Debug\
 D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\obj\Debug\net10.0\SvetanAgent.Tests.Integration.genruntimeconfig.cache
 D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\obj\Debug\net10.0\ref\SvetanAgent.Tests.Integration.dll
 D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\obj\Debug\net10.0\SvetanAgent.Tests.Integration.sourcelink.json
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\.msCoverageSourceRootsMapping_SvetanAgent.Tests.Integration
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\CoverletSourceRootsMapping_SvetanAgent.Tests.Integration
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\MetadataExtractor.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\Serilog.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\SixLabors.ImageSharp.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\XmpCore.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\SvetanAgent.Core.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\SvetanAgent.Creative.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\SvetanAgent.Shared.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\SvetanAgent.Shared.pdb
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\SvetanAgent.Core.pdb
+D:\Dropbox\IMG\Treads\SvetanAgent\tests\SvetanAgent.Tests.Integration\bin\Debug\net10.0\SvetanAgent.Creative.pdb

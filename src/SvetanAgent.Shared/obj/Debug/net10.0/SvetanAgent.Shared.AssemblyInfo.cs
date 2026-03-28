@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SvetanAgent.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d2e2b1fe7498809f01d0bd03846db3abf8689255")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d2cf13341018f777a20cfb5b019f1a66cba0d945")]
 [assembly: System.Reflection.AssemblyProductAttribute("SvetanAgent.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SvetanAgent.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

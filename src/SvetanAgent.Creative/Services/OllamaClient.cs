@@ -8,6 +8,7 @@ public class OllamaRequest
     public required string Model { get; set; }
     public required string Prompt { get; set; }
     public bool Stream { get; set; } = false;
+    public float Temperature { get; set; } = 0.7f;
 }
 
 public class OllamaResponse
@@ -37,13 +38,19 @@ public class OllamaClient : ILlmClient
     
     public async Task<string> GenerateAsync(string prompt, string? model = null)
     {
+        return await GenerateTextAsync(prompt, temperature: 0.7f, model: model);
+    }
+
+    public async Task<string> GenerateTextAsync(string prompt, float temperature = 0.7f, string? model = null)
+    {
         var modelToUse = model ?? _defaultModel;
         
         var request = new OllamaRequest
         {
             Model = modelToUse,
             Prompt = prompt,
-            Stream = false
+            Stream = false,
+            Temperature = temperature
         };
         
         try
@@ -69,6 +76,11 @@ public class OllamaClient : ILlmClient
         }
     }
     
+    public async Task<bool> CheckHealthAsync()
+    {
+        return await HealthCheckAsync();
+    }
+    
     public async Task<bool> HealthCheckAsync()
     {
         try
@@ -82,3 +94,4 @@ public class OllamaClient : ILlmClient
         }
     }
 }
+

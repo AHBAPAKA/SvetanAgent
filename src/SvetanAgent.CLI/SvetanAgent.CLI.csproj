@@ -9,6 +9,14 @@
 
   <ItemGroup>
     <PackageReference Include="Spectre.Console" Version="0.54.0" />
+    <PackageReference Include="Serilog" Version="4.3.1" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SvetanAgent.Shared\SvetanAgent.Shared.csproj" />
+    <ProjectReference Include="..\SvetanAgent.Core\SvetanAgent.Core.csproj" />
+    <ProjectReference Include="..\SvetanAgent.Creative\SvetanAgent.Creative.csproj" />
   </ItemGroup>
 
 </Project>

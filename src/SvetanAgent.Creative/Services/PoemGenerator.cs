@@ -4,17 +4,17 @@ namespace SvetanAgent.Creative.Services;
 
 public interface IPoemGenerator
 {
-    Task<Poem> GenerateEnglishPoemAsync(Photo photo, Mood mood, Caption caption);
-    Task<Poem> GenerateRussianPoemAsync(Photo photo, Mood mood, Caption caption, Poem englishPoem);
+    Task<Poem> GenerateEnglishPoemAsync(string caption, MoodClassification mood, string photoDescription);
+    Task<Poem> GenerateRussianPoemAsync(string caption, MoodClassification mood, string photoDescription);
 }
 
 public class PoemGenerator : IPoemGenerator
 {
-    private readonly ILlmClient _llmClient;
+    private readonly OllamaClient _llmClient;
     private readonly string _englishPoemTemplate;
     private readonly string _russianPoemTemplate;
     
-    public PoemGenerator(ILlmClient llmClient, string promptsPath = "./prompts")
+    public PoemGenerator(OllamaClient llmClient, string promptsPath = "./prompts")
     {
         _llmClient = llmClient;
         _englishPoemTemplate = File.Exists($"{promptsPath}/english-poem.txt")
@@ -25,21 +25,22 @@ public class PoemGenerator : IPoemGenerator
             : GetDefaultRussianPrompt();
     }
     
-    public async Task<Poem> GenerateEnglishPoemAsync(Photo photo, Mood mood, Caption caption)
+    public async Task<Poem> GenerateEnglishPoemAsync(string caption, MoodClassification mood, string photoDescription)
     {
-        var moodDescription = MoodClassification.GetMoodDescription(mood);
+        var moodDescription = mood.GetDescription();
         
         var prompt = _englishPoemTemplate
             .Replace("{mood}", mood.ToString())
             .Replace("{moodDescription}", moodDescription)
-            .Replace("{caption}", caption.Text);
+            .Replace("{caption}", caption)
+            .Replace("{photoDescription}", photoDescription);
         
         try
         {
-            var response = await _llmClient.GenerateAsync(prompt);
-            var lines = ExtractPoemLines(response);
+            var response = await _llmClient.GenerateTextAsync(prompt, temperature: 0.8f);
+            var poemText = ExtractPoem(response);
             
-            var poem = new Poem { Language = Language.English, Lines = lines, AssociatedMood = mood };
+            var poem = new Poem { Language = PoemLanguage.English, Text = poemText, AssociatedMood = mood };
             poem.Validate();
             
             return poem;
@@ -50,23 +51,22 @@ public class PoemGenerator : IPoemGenerator
         }
     }
     
-    public async Task<Poem> GenerateRussianPoemAsync(Photo photo, Mood mood, Caption caption, Poem englishPoem)
+    public async Task<Poem> GenerateRussianPoemAsync(string caption, MoodClassification mood, string photoDescription)
     {
-        var moodDescription = MoodClassification.GetMoodDescription(mood);
-        var englishPoemText = englishPoem.GetFullPoem();
+        var moodDescription = mood.GetDescription();
         
         var prompt = _russianPoemTemplate
             .Replace("{mood}", mood.ToString())
             .Replace("{moodDescription}", moodDescription)
-            .Replace("{caption}", caption.Text)
-            .Replace("{englishPoem}", englishPoemText);
+            .Replace("{caption}", caption)
+            .Replace("{photoDescription}", photoDescription);
         
         try
         {
-            var response = await _llmClient.GenerateAsync(prompt);
-            var lines = ExtractPoemLines(response);
+            var response = await _llmClient.GenerateTextAsync(prompt, temperature: 0.8f);
+            var poemText = ExtractPoem(response);
             
-            var poem = new Poem { Language = Language.Russian, Lines = lines, AssociatedMood = mood };
+            var poem = new Poem { Language = PoemLanguage.Russian, Text = poemText, AssociatedMood = mood };
             poem.Validate();
             
             return poem;
@@ -77,60 +77,61 @@ public class PoemGenerator : IPoemGenerator
         }
     }
     
-    private string[] ExtractPoemLines(string response)
+    private string ExtractPoem(string response)
     {
-        var lines = response
-            .Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries)
-            .Select(l => l.Trim())
-            .Where(l => !l.StartsWith("Poem:", StringComparison.OrdinalIgnoreCase))
-            .Where(l => !l.StartsWith("Russian Poem:", StringComparison.OrdinalIgnoreCase))
-            .Where(l => l.Length > 0)
-            .ToList();
+        var lines = response.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
         
-        // Take first 4 lines
-        if (lines.Count > 4)
-            lines = lines.Take(4).ToList();
+        var poemLines = new List<string>();
+        foreach (var line in lines)
+        {
+            var trimmed = line.Trim();
+            if (!trimmed.StartsWith("Poem:", StringComparison.OrdinalIgnoreCase) && 
+                !trimmed.StartsWith("English Poem:", StringComparison.OrdinalIgnoreCase) &&
+                !trimmed.StartsWith("Russian Poem:", StringComparison.OrdinalIgnoreCase) &&
+                !trimmed.StartsWith("Стихотворение:", StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrEmpty(trimmed))
+            {
+                poemLines.Add(trimmed);
+            }
+        }
         
-        // Pad if needed
-        while (lines.Count < 4)
-            lines.Add("");
-        
-        return lines.ToArray();
+        return string.Join("\n", poemLines.Take(4));
     }
     
     private string GetDefaultEnglishPrompt() =>
-        @"Write a 4-line English poem evoking a mood.
+        @"You are a lyrical poet. Generate a 4-line English poem that is mood-driven, not descriptive.
 
 RULES:
 - Exactly 4 lines
+- 8–12 syllables per line (flexible)
 - Airy, cinematic flow
-- 8–12 syllables per line
-- Evoke MOOD, not description
+- Use soft verbs: drift, whisper, breathe, rise, reflect
+- Emotional imagery over literal description
 - NO clichés
-- Soft geography
+- Soft geography (avoid place names)
 
 MOOD: {mood}
 MOOD DESCRIPTION: {moodDescription}
 CAPTION: {caption}
 
 Poem:";
-    
+
     private string GetDefaultRussianPrompt() =>
-        @"Write a 4-line Russian poem evoking a mood.
+        @"Ты лирический поэт. Напиши стихотворение из 4 строк на русском языке.
 
-RULES:
-- Exactly 4 lines
-- Lyrical, melodic
-- 8–12 syllables per line
-- Adapted, not translated
-- NO clichés
-- Consistent metaphors with English poem
+ПРАВИЛА:
+- Ровно 4 строки
+- 8-12 слогов в строке (гибко)
+- Лирическая, мелодичная ритмика
+- Приспособлена к русской фонетике
+- Адаптирована, не переведена
+- Эмоциональный вес над точностью
+- БЕЗ клише
+- Мягкая география
 
-MOOD: {mood}
-MOOD DESCRIPTION: {moodDescription}
-CAPTION: {caption}
-ENGLISH POEM:
-{englishPoem}
+НАСТРОЕНИЕ: {mood}
+ОПИСАНИЕ: {moodDescription}
+НАЗВАНИЕ: {caption}
 
-Russian Poem:";
+Стихотворение:";
 }

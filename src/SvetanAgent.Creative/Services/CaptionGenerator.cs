@@ -4,15 +4,15 @@ namespace SvetanAgent.Creative.Services;
 
 public interface ICaptionGenerator
 {
-    Task<Caption> GenerateCaptionAsync(Photo photo, Mood mood);
+    Task<Caption> GenerateCaptionAsync(string photoName, MoodClassification mood, string photoDescription);
 }
 
 public class CaptionGenerator : ICaptionGenerator
 {
-    private readonly ILlmClient _llmClient;
+    private readonly OllamaClient _llmClient;
     private readonly string _captionPromptTemplate;
     
-    public CaptionGenerator(ILlmClient llmClient, string promptsPath = "./prompts")
+    public CaptionGenerator(OllamaClient llmClient, string promptsPath = "./prompts")
     {
         _llmClient = llmClient;
         _captionPromptTemplate = File.Exists($"{promptsPath}/caption.txt")
@@ -20,22 +20,29 @@ public class CaptionGenerator : ICaptionGenerator
             : GetDefaultCaptionPrompt();
     }
     
-    public async Task<Caption> GenerateCaptionAsync(Photo photo, Mood mood)
+    public async Task<Caption> GenerateCaptionAsync(string photoName, MoodClassification mood, string photoDescription)
     {
-        var moodDescription = MoodClassification.GetMoodDescription(mood);
+        var moodDescription = mood.GetDescription();
         
         var prompt = _captionPromptTemplate
             .Replace("{mood}", mood.ToString())
-            .Replace("{moodDescription}", moodDescription);
+            .Replace("{moodDescription}", moodDescription)
+            .Replace("{photoName}", photoName)
+            .Replace("{photoDescription}", photoDescription);
         
         try
         {
-            var response = await _llmClient.GenerateAsync(prompt);
+            var response = await _llmClient.GenerateTextAsync(prompt, temperature: 0.7f);
             var captionText = ExtractCaption(response);
             
             var caption = new Caption { Text = captionText, AssociatedMood = mood };
-            caption.WordCount = captionText.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries).Length;
-            caption.Validate();
+            var validation = caption.Validate();
+            
+            if (!validation.IsValid)
+            {
+                captionText = $"{mood.GetDescription().Split(',')[0].Trim()} light";
+                caption = new Caption { Text = captionText, AssociatedMood = mood };
+            }
             
             return caption;
         }
@@ -47,11 +54,9 @@ public class CaptionGenerator : ICaptionGenerator
     
     private string ExtractCaption(string response)
     {
-        // Clean up the response
         var lines = response.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
         var captionLine = lines.FirstOrDefault()?.Trim() ?? response.Trim();
         
-        // Remove "Caption:" prefix if present
         if (captionLine.StartsWith("Caption:", StringComparison.OrdinalIgnoreCase))
             captionLine = captionLine.Substring("Caption:".Length).Trim();
         
@@ -59,16 +64,19 @@ public class CaptionGenerator : ICaptionGenerator
     }
     
     private string GetDefaultCaptionPrompt() =>
-        @"You are a creative photographer and poet. Generate a single-line, mood-driven caption.
+        @"You are a creative poet and photographer. Generate a single-line, mood-driven caption for a travel photo.
 
 RULES:
-- ONE line, no punctuation, capitalized
-- 4–8 words (punchy)
-- Evoke MOOD, not description
-- NO clichés
+- ONE line only, no punctuation, Capitalized
+- 4–8 words (punchy and impactful)
+- Evoke MOOD and emotion, never literal description
+- NO clichés: avoid 'breathtaking', 'magical', 'stunning', 'inspiring', 'majestic'
+- No place names (soft geography)
 
 MOOD: {mood}
 MOOD DESCRIPTION: {moodDescription}
+PHOTO: {photoName}
+DESCRIPTION: {photoDescription}
 
 Caption:";
 }

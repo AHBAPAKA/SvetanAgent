@@ -16,3 +16,14 @@ D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\Spectre.
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\obj\Debug\net10.0\SvetanAgent.CLI.csproj.AssemblyReference.cache
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\obj\Debug\net10.0\SvetanAgent.CLI.sourcelink.json
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\obj\Debug\net10.0\SvetanAg.179549AF.Up2Date
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\MetadataExtractor.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\Serilog.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\Serilog.Sinks.Console.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\SixLabors.ImageSharp.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\XmpCore.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\SvetanAgent.Core.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\SvetanAgent.Creative.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\SvetanAgent.Shared.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\SvetanAgent.Shared.pdb
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\SvetanAgent.Core.pdb
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.CLI\bin\Debug\net10.0\SvetanAgent.Creative.pdb

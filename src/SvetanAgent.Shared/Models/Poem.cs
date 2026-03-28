@@ -1,6 +1,6 @@
 namespace SvetanAgent.Shared.Models;
 
-public enum Language
+public enum PoemLanguage
 {
     English,
     Russian
@@ -8,31 +8,42 @@ public enum Language
 
 public class Poem
 {
-    public required Language Language { get; set; }
-    public required string[] Lines { get; set; }
-    public required Mood AssociatedMood { get; set; }
-    public bool IsValid { get; set; }
-    public List<string> ValidationIssues { get; set; } = [];
+    public required PoemLanguage Language { get; set; }
+    public required string Text { get; set; }
+    public required MoodClassification AssociatedMood { get; set; }
     public DateTime GeneratedAt { get; set; } = DateTime.UtcNow;
     
-    public Poem()
+    public (bool IsValid, string ErrorMessage) Validate()
     {
-        Lines = [];
+        var lines = Text.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        
+        // Must be exactly 4 lines
+        if (lines.Length != 4)
+            return (false, $"Poem must have exactly 4 lines, got {lines.Length}");
+        
+        // Check for banned clichés
+        var bannedWords = new[] { "breathtaking", "magical", "stunning", "inspiring", "majestic" };
+        var lowerText = Text.ToLower();
+        if (bannedWords.Any(w => lowerText.Contains(w)))
+            return (false, "Poem contains banned clichés");
+        
+        // Check for line repetition
+        var uniqueLines = new HashSet<string>(lines, StringComparer.OrdinalIgnoreCase);
+        if (uniqueLines.Count < lines.Length)
+            return (false, "Poem has duplicate lines");
+        
+        return (true, "");
     }
     
-    public Poem(Language language, string[] lines, Mood mood)
+    public List<int> CountSyllablesPerLine()
     {
-        Language = language;
-        Lines = lines;
-        AssociatedMood = mood;
+        var lines = Text.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        return lines.Select(CountSyllablesInLine).ToList();
     }
     
-    public string GetFullPoem() => string.Join("\n", Lines);
-    
-    public int GetSyllableCount(string line)
+    private int CountSyllablesInLine(string line)
     {
-        // Simplified approximation: count vowel groups
-        var vowels = "aeiouуеиоя";
+        var vowels = "aeiouueyopаeиoяюo";
         int count = 0;
         bool inVowelGroup = false;
         
@@ -54,48 +65,5 @@ public class Poem
         
         return Math.Max(1, count);
     }
-    
-    public bool Validate()
-    {
-        ValidationIssues.Clear();
-        IsValid = true;
-        
-        // Must be exactly 4 lines
-        if (Lines.Length != 4)
-        {
-            ValidationIssues.Add($"Poem must have 4 lines, got {Lines.Length}");
-            IsValid = false;
-        }
-        
-        // Check for banned clichés
-        var bannedWords = new[] { "breathtaking", "magical", "stunning", "inspiring", "majestic" };
-        var fullPoem = GetFullPoem().ToLower();
-        if (bannedWords.Any(w => fullPoem.Contains(w)))
-        {
-            ValidationIssues.Add("Poem contains banned clichés");
-            IsValid = false;
-        }
-        
-        // Check for line repetition
-        var uniqueLines = new HashSet<string>(Lines, StringComparer.OrdinalIgnoreCase);
-        if (uniqueLines.Count < Lines.Length)
-        {
-            ValidationIssues.Add("Poem has repeated lines");
-            IsValid = false;
-        }
-        
-        // Warn if syllable count is off (8-12 per line is ideal)
-        var offByteLines = Lines.Where((line, idx) =>
-        {
-            var syllables = GetSyllableCount(line);
-            return syllables < 6 || syllables > 14;
-        }).ToList();
-        
-        if (offByteLines.Count > 0)
-        {
-            ValidationIssues.Add($"{offByteLines.Count} line(s) have unusual syllable count (aim for 8-12)");
-        }
-        
-        return IsValid;
-    }
 }
+

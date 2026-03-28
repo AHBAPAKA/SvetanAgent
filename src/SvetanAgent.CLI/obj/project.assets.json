@@ -2,6 +2,70 @@
   "version": 3,
   "targets": {
     "net10.0": {
+      "MetadataExtractor/2.9.2": {
+        "type": "package",
+        "dependencies": {
+          "XmpCore": "6.1.10.1"
+        },
+        "compile": {
+          "lib/net8.0/MetadataExtractor.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/MetadataExtractor.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Serilog/4.3.1": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Serilog.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Serilog.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/Serilog.targets": {}
+        }
+      },
+      "Serilog.Sinks.Console/6.1.1": {
+        "type": "package",
+        "dependencies": {
+          "Serilog": "4.0.0"
+        },
+        "compile": {
+          "lib/net8.0/Serilog.Sinks.Console.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Serilog.Sinks.Console.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "SixLabors.ImageSharp/3.1.12": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/SixLabors.ImageSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/SixLabors.ImageSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "build/_._": {}
+        }
+      },
       "Spectre.Console/0.54.0": {
         "type": "package",
         "compile": {
@@ -14,10 +78,151 @@
             "related": ".xml"
           }
         }
+      },
+      "XmpCore/6.1.10.1": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/XmpCore.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.0/XmpCore.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "SvetanAgent.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "MetadataExtractor": "2.9.2",
+          "SixLabors.ImageSharp": "3.1.12",
+          "SvetanAgent.Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/SvetanAgent.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SvetanAgent.Core.dll": {}
+        }
+      },
+      "SvetanAgent.Creative/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "SvetanAgent.Shared": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/SvetanAgent.Creative.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SvetanAgent.Creative.dll": {}
+        }
+      },
+      "SvetanAgent.Shared/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Serilog": "4.3.1"
+        },
+        "compile": {
+          "bin/placeholder/SvetanAgent.Shared.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SvetanAgent.Shared.dll": {}
+        }
       }
     }
   },
   "libraries": {
+    "MetadataExtractor/2.9.2": {
+      "sha512": "lSLFUdPuSpyDh5ls1cFHRGSP9vxy/aRZFPaSMSxKpmgzl4lYhpsUd7+pcmcR3xEVjfS7Bsc2JJq5hAUc+nH+qw==",
+      "type": "package",
+      "path": "metadataextractor/2.9.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net8.0/MetadataExtractor.dll",
+        "lib/net8.0/MetadataExtractor.xml",
+        "lib/netstandard2.0/MetadataExtractor.dll",
+        "lib/netstandard2.0/MetadataExtractor.xml",
+        "lib/netstandard2.1/MetadataExtractor.dll",
+        "lib/netstandard2.1/MetadataExtractor.xml",
+        "metadata-extractor-logo-128.png",
+        "metadataextractor.2.9.2.nupkg.sha512",
+        "metadataextractor.nuspec"
+      ]
+    },
+    "Serilog/4.3.1": {
+      "sha512": "savYe7h5yRlkqBVOwP8cIRDOdqKiPmYCU4W87JH38sBmcKD5EBoXvQIw6bNEvZ/pTe1gsiye3VFCzBsoppGkXQ==",
+      "type": "package",
+      "path": "serilog/4.3.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "build/Serilog.targets",
+        "buildTransitive/Serilog.targets",
+        "icon.png",
+        "lib/net10.0/Serilog.dll",
+        "lib/net10.0/Serilog.xml",
+        "lib/net462/Serilog.dll",
+        "lib/net462/Serilog.xml",
+        "lib/net471/Serilog.dll",
+        "lib/net471/Serilog.xml",
+        "lib/net6.0/Serilog.dll",
+        "lib/net6.0/Serilog.xml",
+        "lib/net8.0/Serilog.dll",
+        "lib/net8.0/Serilog.xml",
+        "lib/net9.0/Serilog.dll",
+        "lib/net9.0/Serilog.xml",
+        "lib/netstandard2.0/Serilog.dll",
+        "lib/netstandard2.0/Serilog.xml",
+        "serilog.4.3.1.nupkg.sha512",
+        "serilog.nuspec"
+      ]
+    },
+    "Serilog.Sinks.Console/6.1.1": {
+      "sha512": "8jbqgjUyZlfCuSTaJk6lOca465OndqOz3KZP6Cryt/IqZYybyBu7GP0fE/AXBzrrQB3EBmQntBFAvMVz1COvAA==",
+      "type": "package",
+      "path": "serilog.sinks.console/6.1.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "icon.png",
+        "lib/net462/Serilog.Sinks.Console.dll",
+        "lib/net462/Serilog.Sinks.Console.xml",
+        "lib/net471/Serilog.Sinks.Console.dll",
+        "lib/net471/Serilog.Sinks.Console.xml",
+        "lib/net6.0/Serilog.Sinks.Console.dll",
+        "lib/net6.0/Serilog.Sinks.Console.xml",
+        "lib/net8.0/Serilog.Sinks.Console.dll",
+        "lib/net8.0/Serilog.Sinks.Console.xml",
+        "lib/netstandard2.0/Serilog.Sinks.Console.dll",
+        "lib/netstandard2.0/Serilog.Sinks.Console.xml",
+        "serilog.sinks.console.6.1.1.nupkg.sha512",
+        "serilog.sinks.console.nuspec"
+      ]
+    },
+    "SixLabors.ImageSharp/3.1.12": {
+      "sha512": "iAg6zifihXEFS/t7fiHhZBGAdCp3FavsF4i2ZIDp0JfeYeDVzvmlbY1CNhhIKimaIzrzSi5M/NBFcWvZT2rB/A==",
+      "type": "package",
+      "path": "sixlabors.imagesharp/3.1.12",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE",
+        "build/SixLabors.ImageSharp.props",
+        "lib/net6.0/SixLabors.ImageSharp.dll",
+        "lib/net6.0/SixLabors.ImageSharp.xml",
+        "sixlabors.imagesharp.128.png",
+        "sixlabors.imagesharp.3.1.12.nupkg.sha512",
+        "sixlabors.imagesharp.nuspec"
+      ]
+    },
     "Spectre.Console/0.54.0": {
       "sha512": "StDXCFayfy0yB1xzUHT2tgEpV1/HFTiS4JgsAQS49EYTfMixSwwucaQs/bIOCwXjWwIQTMuxjUIxcB5XsJkFJA==",
       "type": "package",
@@ -38,11 +243,48 @@
         "spectre.console.0.54.0.nupkg.sha512",
         "spectre.console.nuspec"
       ]
+    },
+    "XmpCore/6.1.10.1": {
+      "sha512": "/Tp2/e39e7z8hLtS4TXt0FNNZHbf5yNFfHS0/59soXlgOzZlyRZivvzWpvujyaWkTWWgecp/1nHxkuc5vntn7A==",
+      "type": "package",
+      "path": "xmpcore/6.1.10.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net35/XmpCore.dll",
+        "lib/net35/XmpCore.xml",
+        "lib/netstandard1.0/XmpCore.dll",
+        "lib/netstandard1.0/XmpCore.xml",
+        "lib/netstandard2.0/XmpCore.dll",
+        "lib/netstandard2.0/XmpCore.xml",
+        "xmpcore.6.1.10.1.nupkg.sha512",
+        "xmpcore.nuspec"
+      ]
+    },
+    "SvetanAgent.Core/1.0.0": {
+      "type": "project",
+      "path": "../SvetanAgent.Core/SvetanAgent.Core.csproj",
+      "msbuildProject": "../SvetanAgent.Core/SvetanAgent.Core.csproj"
+    },
+    "SvetanAgent.Creative/1.0.0": {
+      "type": "project",
+      "path": "../SvetanAgent.Creative/SvetanAgent.Creative.csproj",
+      "msbuildProject": "../SvetanAgent.Creative/SvetanAgent.Creative.csproj"
+    },
+    "SvetanAgent.Shared/1.0.0": {
+      "type": "project",
+      "path": "../SvetanAgent.Shared/SvetanAgent.Shared.csproj",
+      "msbuildProject": "../SvetanAgent.Shared/SvetanAgent.Shared.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "Spectre.Console >= 0.54.0"
+      "Serilog >= 4.3.1",
+      "Serilog.Sinks.Console >= 6.1.1",
+      "Spectre.Console >= 0.54.0",
+      "SvetanAgent.Core >= 1.0.0",
+      "SvetanAgent.Creative >= 1.0.0",
+      "SvetanAgent.Shared >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -69,7 +311,17 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "D:\\Dropbox\\IMG\\Treads\\SvetanAgent\\src\\SvetanAgent.Core\\SvetanAgent.Core.csproj": {
+              "projectPath": "D:\\Dropbox\\IMG\\Treads\\SvetanAgent\\src\\SvetanAgent.Core\\SvetanAgent.Core.csproj"
+            },
+            "D:\\Dropbox\\IMG\\Treads\\SvetanAgent\\src\\SvetanAgent.Creative\\SvetanAgent.Creative.csproj": {
+              "projectPath": "D:\\Dropbox\\IMG\\Treads\\SvetanAgent\\src\\SvetanAgent.Creative\\SvetanAgent.Creative.csproj"
+            },
+            "D:\\Dropbox\\IMG\\Treads\\SvetanAgent\\src\\SvetanAgent.Shared\\SvetanAgent.Shared.csproj": {
+              "projectPath": "D:\\Dropbox\\IMG\\Treads\\SvetanAgent\\src\\SvetanAgent.Shared\\SvetanAgent.Shared.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
@@ -88,6 +340,14 @@
       "net10.0": {
         "targetAlias": "net10.0",
         "dependencies": {
+          "Serilog": {
+            "target": "Package",
+            "version": "[4.3.1, )"
+          },
+          "Serilog.Sinks.Console": {
+            "target": "Package",
+            "version": "[6.1.1, )"
+          },
           "Spectre.Console": {
             "target": "Package",
             "version": "[0.54.0, )"
