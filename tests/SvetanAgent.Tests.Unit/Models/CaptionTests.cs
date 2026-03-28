@@ -19,7 +19,7 @@ public class CaptionTests
     }
 
     [Theory]
-    [InlineData("Light breaking through")]  // 3 words - too few, but let's use valid ones
+    [InlineData("Light breaks through softly")]  // 4 words - valid
     [InlineData("Light is breaking through")]  // 4 words - valid
     [InlineData("Light breaking through silent air gleaming")]  // 5 words - valid
     [InlineData("Light breaking through silent air gleaming here")]  // 6 words - valid
@@ -42,7 +42,7 @@ public class CaptionTests
     }
 
     [Theory]
-    [InlineData("Light is breathtaking")]  // 3 words + cliché
+    [InlineData("Light is truly breathtaking")]  // 4 words + cliché
     [InlineData("Magical moment unfolding here")]  // 4 words + cliché
     [InlineData("Stunning view revealed today")]  // 4 words + cliché
     public void Validate_BannedCliche_FailsValidation(string text)

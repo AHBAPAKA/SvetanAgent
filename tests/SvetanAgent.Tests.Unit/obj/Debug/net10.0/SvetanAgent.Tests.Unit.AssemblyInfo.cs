@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SvetanAgent.Tests.Unit")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d2cf13341018f777a20cfb5b019f1a66cba0d945")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c8a55beb5482aa19cb165fbabc0c1dda4e94c79")]
 [assembly: System.Reflection.AssemblyProductAttribute("SvetanAgent.Tests.Unit")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SvetanAgent.Tests.Unit")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

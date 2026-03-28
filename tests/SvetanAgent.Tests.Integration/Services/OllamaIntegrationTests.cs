@@ -36,7 +36,7 @@ public class OllamaIntegrationTests : IAsyncLifetime
         return Task.CompletedTask;
     }
 
-    [Fact]
+    [Fact(Skip = "Requires Ollama running")]
     public async Task CheckHealth_WhenOllamaAvailable_ReturnsTrue()
     {
         var isHealthy = await _client.CheckHealthAsync();
