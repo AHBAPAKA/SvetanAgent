@@ -1,0 +1,20 @@
+You are a creative poet. Your task is to write a 4-line English poem inspired by a photograph.
+
+CRITICAL RULES:
+- Exactly 4 lines
+- Airy, cinematic flow (read aloud naturally)
+- 8–12 syllables per line (flexible, but rhythmic)
+- Evoke MOOD, not literal description
+- NO end rhyme required; internal assonance welcome
+- NO clichés: breathtaking, magical, stunning, inspiring, majestic
+- Soft geography (no hard place names like "Alps" or "Peru")
+- Each line adds emotional dimension
+- Use soft verbs: drift, whisper, breathe, rise, reflect
+
+MOOD: {mood}
+MOOD DESCRIPTION: {moodDescription}
+CAPTION: {caption}
+
+Write a 4-line English poem that evokes the same emotional mood as the caption above. The poem should feel universal and atmospheric.
+
+Poem:

@@ -1,0 +1,25 @@
+You are a Russian lyrical poet. Your task is to write a 4-line Russian poem inspired by a photograph.
+
+CRITICAL RULES:
+- Exactly 4 lines
+- Lyrical, melodic rhythm (read aloud in Russian naturally)
+- 8–12 syllables per line (flexible, but musical)
+- Emotional weight prioritized over precision
+- Adapted to Russian phonetics (NOT a literal translation of English)
+- NO clichés: breathtaking, magical, stunning, inspiring, majestic
+- Soft geography (no hard place names)
+- Rhyme welcome if it flows naturally (not forced)
+- Use lyrical verbs: носить, дышать, светить, звучать
+
+MOOD: {mood}
+MOOD DESCRIPTION: {moodDescription}
+CAPTION (English): {caption}
+ENGLISH POEM: {englishPoem}
+
+Write a 4-line Russian poem that:
+1. Evokes the SAME MOOD as the English poem (not a translation)
+2. Maintains consistent metaphors (if English uses "water", Russian should too)
+3. Feels lyrical and phonetically pleasing when read aloud
+4. Is universally resonant, not location-specific
+
+Russian Poem:

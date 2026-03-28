@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "cGz5slFI3mA=",
+  "dgSpecHash": "Q5bvSfdbLso=",
   "success": true,
   "projectFilePath": "D:\\Dropbox\\IMG\\Treads\\SvetanAgent\\src\\SvetanAgent.Creative\\SvetanAgent.Creative.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "C:\\Users\\mansu\\.nuget\\packages\\serilog\\4.3.1\\serilog.4.3.1.nupkg.sha512"
+  ],
   "logs": []
 }
