@@ -1,0 +1,39 @@
+# Visual Studio / .NET
+bin/
+obj/
+.vs/
+.vscode/
+*.sln.iml
+*.user
+*.suo
+.DS_Store
+
+# NuGet
+packages/
+.nuget/
+
+# Build results
+*.dll
+*.exe
+*.pdb
+
+# Test Results
+TestResults/
+.coverage
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+logs/
+*.log

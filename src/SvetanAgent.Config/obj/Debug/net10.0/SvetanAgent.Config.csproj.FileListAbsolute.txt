@@ -1,0 +1,11 @@
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\bin\Debug\net10.0\SvetanAgent.Config.deps.json
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\bin\Debug\net10.0\SvetanAgent.Config.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\bin\Debug\net10.0\SvetanAgent.Config.pdb
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\obj\Debug\net10.0\SvetanAgent.Config.GeneratedMSBuildEditorConfig.editorconfig
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\obj\Debug\net10.0\SvetanAgent.Config.AssemblyInfoInputs.cache
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\obj\Debug\net10.0\SvetanAgent.Config.AssemblyInfo.cs
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\obj\Debug\net10.0\SvetanAgent.Config.csproj.CoreCompileInputs.cache
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\obj\Debug\net10.0\SvetanAgent.Config.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\obj\Debug\net10.0\refint\SvetanAgent.Config.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\obj\Debug\net10.0\SvetanAgent.Config.pdb
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Config\obj\Debug\net10.0\ref\SvetanAgent.Config.dll

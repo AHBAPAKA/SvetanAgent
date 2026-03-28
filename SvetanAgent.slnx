@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SvetanAgent.CLI/SvetanAgent.CLI.csproj" />
+    <Project Path="src/SvetanAgent.Config/SvetanAgent.Config.csproj" />
+    <Project Path="src/SvetanAgent.Core/SvetanAgent.Core.csproj" />
+    <Project Path="src/SvetanAgent.Creative/SvetanAgent.Creative.csproj" />
+    <Project Path="src/SvetanAgent.Quality/SvetanAgent.Quality.csproj" />
+    <Project Path="src/SvetanAgent.Shared/SvetanAgent.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SvetanAgent.Tests.Integration/SvetanAgent.Tests.Integration.csproj" />
+    <Project Path="tests/SvetanAgent.Tests.Unit/SvetanAgent.Tests.Unit.csproj" />
+  </Folder>
+</Solution>
