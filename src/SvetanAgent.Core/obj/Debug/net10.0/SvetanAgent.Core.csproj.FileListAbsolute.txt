@@ -9,3 +9,8 @@ D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\obj\Debug\net10.0\SvetanA
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\obj\Debug\net10.0\refint\SvetanAgent.Core.dll
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\obj\Debug\net10.0\SvetanAgent.Core.pdb
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\obj\Debug\net10.0\ref\SvetanAgent.Core.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\obj\Debug\net10.0\SvetanAgent.Core.csproj.AssemblyReference.cache
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\obj\Debug\net10.0\SvetanAgent.Core.sourcelink.json
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\bin\Debug\net10.0\SvetanAgent.Shared.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\bin\Debug\net10.0\SvetanAgent.Shared.pdb
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Core\obj\Debug\net10.0\SvetanAg.2525425F.Up2Date

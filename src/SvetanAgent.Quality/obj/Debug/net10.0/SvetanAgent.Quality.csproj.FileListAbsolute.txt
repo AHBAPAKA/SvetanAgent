@@ -9,3 +9,4 @@ D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Quality\obj\Debug\net10.0\Svet
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Quality\obj\Debug\net10.0\refint\SvetanAgent.Quality.dll
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Quality\obj\Debug\net10.0\SvetanAgent.Quality.pdb
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Quality\obj\Debug\net10.0\ref\SvetanAgent.Quality.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Quality\obj\Debug\net10.0\SvetanAgent.Quality.sourcelink.json

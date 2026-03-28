@@ -9,3 +9,5 @@ D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Shared\obj\Debug\net10.0\Sveta
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Shared\obj\Debug\net10.0\refint\SvetanAgent.Shared.dll
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Shared\obj\Debug\net10.0\SvetanAgent.Shared.pdb
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Shared\obj\Debug\net10.0\ref\SvetanAgent.Shared.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Shared\obj\Debug\net10.0\SvetanAgent.Shared.csproj.AssemblyReference.cache
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Shared\obj\Debug\net10.0\SvetanAgent.Shared.sourcelink.json

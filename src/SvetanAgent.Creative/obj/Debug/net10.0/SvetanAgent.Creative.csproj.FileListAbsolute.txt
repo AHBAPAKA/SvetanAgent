@@ -9,3 +9,4 @@ D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Creative\obj\Debug\net10.0\Sve
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Creative\obj\Debug\net10.0\refint\SvetanAgent.Creative.dll
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Creative\obj\Debug\net10.0\SvetanAgent.Creative.pdb
 D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Creative\obj\Debug\net10.0\ref\SvetanAgent.Creative.dll
+D:\Dropbox\IMG\Treads\SvetanAgent\src\SvetanAgent.Creative\obj\Debug\net10.0\SvetanAgent.Creative.sourcelink.json
