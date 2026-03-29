@@ -190,8 +190,9 @@ public class SvetanAgentCLI
                     {
                         task.Description = $"[cyan]Processing {Path.GetFileName(photo.FilePath)}[/]";
 
-                        // Determine mood
+                        // Determine mood and store it on the photo
                         var mood = forcedMood ?? photo.DetectedMood ?? MoodClassification.Alpine;
+                        photo.DetectedMood = mood;
 
                         try
                         {

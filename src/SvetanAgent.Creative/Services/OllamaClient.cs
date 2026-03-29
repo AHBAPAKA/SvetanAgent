@@ -1,20 +1,40 @@
 using System.Text.Json;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace SvetanAgent.Creative.Services;
 
 public class OllamaRequest
 {
+    [JsonPropertyName("model")]
     public required string Model { get; set; }
+
+    [JsonPropertyName("prompt")]
     public required string Prompt { get; set; }
+
+    [JsonPropertyName("stream")]
     public bool Stream { get; set; } = false;
+
+    [JsonPropertyName("options")]
+    public OllamaOptions? Options { get; set; }
+}
+
+public class OllamaOptions
+{
+    [JsonPropertyName("temperature")]
     public float Temperature { get; set; } = 0.7f;
 }
 
 public class OllamaResponse
 {
-    public required string Response { get; set; }
+    [JsonPropertyName("response")]
+    public string Response { get; set; } = "";
+
+    [JsonPropertyName("model")]
     public string? Model { get; set; }
+
+    [JsonPropertyName("done")]
+    public bool Done { get; set; }
 }
 
 public interface ILlmClient
@@ -50,7 +70,7 @@ public class OllamaClient : ILlmClient
             Model = modelToUse,
             Prompt = prompt,
             Stream = false,
-            Temperature = temperature
+            Options = new OllamaOptions { Temperature = temperature }
         };
         
         try

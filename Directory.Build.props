@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Redirect obj/ and bin/ outside of Dropbox to prevent file-locking conflicts
+    during builds. Dropbox continuously syncs these folders which causes MSB3492
+    errors when dotnet tries to read/write build cache files.
+  -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(LOCALAPPDATA)\SvetanAgent-Build\$(MSBuildProjectName)\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(LOCALAPPDATA)\SvetanAgent-Build\$(MSBuildProjectName)\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

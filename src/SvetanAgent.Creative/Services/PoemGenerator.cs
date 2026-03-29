@@ -79,7 +79,10 @@ public class PoemGenerator : IPoemGenerator
     
     private string ExtractPoem(string response)
     {
-        var lines = response.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        // Ollama sometimes returns literal \n escape sequences instead of real newlines
+        var normalized = response.Replace("\\n", "\n");
+
+        var lines = normalized.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
         
         var poemLines = new List<string>();
         foreach (var line in lines)

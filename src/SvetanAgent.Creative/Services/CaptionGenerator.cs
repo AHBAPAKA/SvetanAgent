@@ -54,13 +54,36 @@ public class CaptionGenerator : ICaptionGenerator
     
     private string ExtractCaption(string response)
     {
-        var lines = response.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
-        var captionLine = lines.FirstOrDefault()?.Trim() ?? response.Trim();
+        // Normalize literal \n sequences
+        var normalized = response.Replace("\\n", " ").Trim();
+
+        var lines = normalized.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+        var captionLine = lines.FirstOrDefault()?.Trim() ?? normalized;
         
         if (captionLine.StartsWith("Caption:", StringComparison.OrdinalIgnoreCase))
             captionLine = captionLine.Substring("Caption:".Length).Trim();
-        
+
+        // Remove surrounding quotes if present
+        captionLine = captionLine.Trim('"', '\'');
+
+        // Normalize to title case — prevent random ALL-CAPS words
+        captionLine = NormalizeCaptionCase(captionLine);
+
         return captionLine;
+    }
+
+    private static string NormalizeCaptionCase(string text)
+    {
+        var words = text.Split(' ');
+        var result = words.Select(w =>
+        {
+            if (string.IsNullOrEmpty(w)) return w;
+            // If whole word is ALL CAPS (>1 char), convert to title case
+            if (w.Length > 1 && w == w.ToUpper() && w.All(char.IsLetter))
+                return char.ToUpper(w[0]) + w.Substring(1).ToLower();
+            return w;
+        });
+        return string.Join(" ", result);
     }
     
     private string GetDefaultCaptionPrompt() =>
